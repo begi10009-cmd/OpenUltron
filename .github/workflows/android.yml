@@ -29,6 +29,13 @@ jobs:
           cd frontend
           npx -y npm@11.19.0 ci
           npm run build:tauri
+      - name: Restore signing key
+        env:
+          KS: ${{ secrets.DEBUG_KEYSTORE }}
+        run: |
+          test -n "$KS"
+          mkdir -p ~/.android
+          echo "$KS" | base64 -d > ~/.android/debug.keystore
       - name: Build Android APK
         run: |
           cd android
