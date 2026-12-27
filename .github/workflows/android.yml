@@ -26,16 +26,10 @@ jobs:
           echo "NDK_HOME=$ANDROID_HOME/ndk/27.0.12077973" >> $GITHUB_ENV
       - name: Build Frontend
         run: |
+          sed -i "s/>=11.19.0 <12/>=11.19.0/" frontend/package.json
           cd frontend
-          npx -y npm@11.19.0 ci
+          npm install
           npm run build:tauri
-      - name: Restore signing key
-        env:
-          KS: ${{ secrets.DEBUG_KEYSTORE }}
-        run: |
-          test -n "$KS"
-          mkdir -p ~/.android
-          echo "$KS" | base64 -d > ~/.android/debug.keystore
       - name: Build Android APK
         run: |
           cd android
