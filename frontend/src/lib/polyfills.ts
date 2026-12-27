@@ -20,3 +20,15 @@ export function ensureRandomUUID(c: Crypto | undefined = globalThis.crypto): voi
 }
 
 ensureRandomUUID();
+
+// Older Android WebViews (below Chrome 116) have no AbortSignal.any.
+if (typeof AbortSignal.any !== 'function') {
+  AbortSignal.any = (signals) => {
+    const c = new AbortController();
+    for (const s of signals) {
+      if (s.aborted) c.abort(s.reason);
+      else s.addEventListener('abort', () => c.abort(s.reason), { signal: c.signal });
+    }
+    return c.signal;
+  };
+}
