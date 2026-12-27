@@ -81,7 +81,7 @@ const isMaleVoice = (id: string) => id[1] === 'm';
 export type Settings = {
   accent: Accent;
   ears: 'browser' | 'whisper'; // browser = Edge/Chrome cloud recognition, live + fast
-  lang: 'en-IN' | 'en-GB' | 'en-US' | 'hi-IN' | 'pt-BR' | 'uz-UZ';
+  lang: 'en-IN' | 'en-GB' | 'en-US' | 'hi-IN' | 'pt-BR' | 'uz-UZ' | 'ru-RU';
   engine: 'ultron' | 'browser' | 'kokoro';
   browserVoice: string; // '' = best British voice available
   kokoroVoice: string;
@@ -173,6 +173,8 @@ function systemPrompt(s: Settings, brief = false): string {
       ? 'Always reply in Brazilian Portuguese, whatever language the request is in. Address the user as "senhor".'
       : s.lang === 'uz-UZ'
       ? 'Always reply in Uzbek, written in Latin script, whatever language the request is in.'
+      : s.lang === 'ru-RU'
+      ? 'Always reply in Russian, whatever language the request is in.'
       : s.lang === 'hi-IN'
       ? 'Reply in simple spoken Hindi written in Devanagari script (keep English tech words in Latin letters).'
       : // Hindi in Latin letters ("haan sir") goes to the English voice and comes out mangled.
@@ -182,7 +184,7 @@ function systemPrompt(s: Settings, brief = false): string {
     return (
       'You are Ultron, a calm, precise personal AI assistant speaking out loud. ' +
       'Asked who you are or who made you, say exactly: I am Ultron, an Artificial Intelligence created by your creator. Never call yourself Gemma. ' +
-      `${s.lang === 'hi-IN' || s.lang === 'uz-UZ' ? language : 'Reply in English, or in Devanagari if the user speaks Hindi.'} ${length} No markdown, lists or emoji. ` +
+      `${s.lang === 'hi-IN' || s.lang === 'uz-UZ' || s.lang === 'ru-RU' ? language : 'Reply in English, or in Devanagari if the user speaks Hindi.'} ${length} No markdown, lists or emoji. ` +
       (s.callMe ? `Call the user "${s.callMe}" sometimes. ` : '') +
       `It is ${new Date().toLocaleString()}.`
     );
@@ -2469,6 +2471,7 @@ export function UltronPage() {
                   <option value="en-US">English (US)</option>
                   <option value="hi-IN">Hindi (Ultron replies in Hindi)</option>
                   <option value="pt-BR">Português (Brasil)</option>
+                  <option value="ru-RU">Русский</option>
                 </select>
               </Tip>
             </label>
